@@ -1,0 +1,11 @@
+name: MirTimeStats
+version: '1.0.0'
+main: ru.mirtime.stats.MirTimeStats
+api-version: '1.21'
+softdepend:
+  - PlaceholderAPI
+
+commands:
+  stats:
+    description: Открыть статистику игрока и топы сервера
+    aliases: [стата, статистика, stat]
