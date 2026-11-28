@@ -338,10 +338,11 @@ public class MirTimeStats extends JavaPlugin implements CommandExecutor, TabComp
             for (char c : m.group(1).toCharArray()) rep.append('§').append(c);
             m.appendReplacement(sb, rep.toString());
         }
-        m.appendTail(sb);
+        matcher.appendTail(sb);
         return ChatColor.translateAlternateColorCodes('&', sb.toString());
     }
 }
+
 
 
     private class StatsExpansion extends PlaceholderExpansion {
