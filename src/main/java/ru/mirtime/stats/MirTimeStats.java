@@ -1,6 +1,5 @@
 package ru.mirtime.stats;
 
-import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.*;
 import org.bukkit.command.*;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -15,7 +14,6 @@ import org.bukkit.inventory.*;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.io.IOException;
@@ -65,12 +63,7 @@ public class MirTimeStats extends JavaPlugin implements CommandExecutor, TabComp
             getOrCreate(p.getUniqueId(), p.getName());
         }
 
-        // Автосохранение каждые 5 минут
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, this::saveStats, 6000L, 6000L);
-
-        if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
-            new StatsExpansion().register();
-        }
         getLogger().info("MirTimeStats v1.0.0 запущен!");
     }
 
@@ -338,33 +331,7 @@ public class MirTimeStats extends JavaPlugin implements CommandExecutor, TabComp
             for (char c : m.group(1).toCharArray()) rep.append('§').append(c);
             m.appendReplacement(sb, rep.toString());
         }
-        matcher.appendTail(sb);
+        m.appendTail(sb);
         return ChatColor.translateAlternateColorCodes('&', sb.toString());
-    }
-}
-
-
-
-    private class StatsExpansion extends PlaceholderExpansion {
-        @Override public @NotNull String getIdentifier() { return "mirtimestats"; }
-        @Override public @NotNull String getAuthor() { return "Ars3nBar"; }
-        @Override public @NotNull String getVersion() { return "1.0.0"; }
-        @Override public boolean persist() { return true; }
-
-        @Override
-        public String onRequest(OfflinePlayer p, @NotNull String params) {
-            if (p == null) return "0";
-            PlayerData pd = getOrCreate(p.getUniqueId(), p.getName());
-            return switch (params.toLowerCase()) {
-                case "kills" -> String.valueOf(pd.kills);
-                case "deaths" -> String.valueOf(pd.deaths);
-                case "streak" -> String.valueOf(pd.streak);
-                case "best_streak" -> String.valueOf(pd.bestStreak);
-                case "blocks" -> String.valueOf(pd.blocks);
-                case "kd" -> String.format(Locale.US, "%.2f", pd.deaths == 0 ? pd.kills : (double) pd.kills / pd.deaths);
-                case "playtime" -> formatPlaytime(getTotalPlaySeconds(p.getUniqueId()));
-                default -> null;
-            };
-        }
     }
 }
