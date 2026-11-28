@@ -341,6 +341,8 @@ public class MirTimeStats extends JavaPlugin implements CommandExecutor, TabComp
         m.appendTail(sb);
         return ChatColor.translateAlternateColorCodes('&', sb.toString());
     }
+}
+
 
     private class StatsExpansion extends PlaceholderExpansion {
         @Override public @NotNull String getIdentifier() { return "mirtimestats"; }
